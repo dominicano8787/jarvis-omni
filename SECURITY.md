@@ -1,21 +1,9 @@
 # Security Policy
 
-## Supported Versions
+This repository is the public website for Jarvis: the home page, guest mode, and the about and privacy pages. Only the current `main` branch is supported.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting a vulnerability
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Please report security problems privately through GitHub's **Report a vulnerability** button on the repository's Security tab, rather than in a public issue. Include what you found, how to reproduce it, and what it could affect.
 
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Of particular interest: any way for the guest page to send a visitor's API key anywhere other than the provider they chose.

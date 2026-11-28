@@ -1,21 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-    <link rel="apple-touch-icon" href="./icons/icon.svg" />
-    <link rel="manifest" href="./manifest.json" />
-    <meta name="theme-color" content="#00f0ff" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S." />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>J.A.R.V.I.S. v4.3 // Online + Local Agent + Offline PWA</title>
-    <script type="module" crossorigin src="./assets/index-6KcX2eLx.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BU5osPZe.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050810">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<title>Jarvis</title>
+<style>
+  :root { --bg:#050810; --panel:#0a1220; --line:#1d3a55; --fg:#e3f1ff; --muted:#8fb3d1; --accent:#2fb4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 64px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .brand img { width:52px; height:52px; }
+  h1 { margin:0; font-size:2rem; letter-spacing:.12em; }
+  .lead { color:var(--muted); margin:14px 0 32px; }
+  .cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); }
+  a.card { display:block; padding:22px; border:1px solid var(--line); border-radius:16px; background:var(--panel);
+           color:var(--fg); text-decoration:none; transition:border-color .15s, transform .15s; }
+  a.card:hover, a.card:focus-visible { border-color:var(--accent); transform:translateY(-2px); }
+  .card h2 { margin:0 0 6px; font-size:1.2rem; color:var(--accent); }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .card .go { display:inline-block; margin-top:14px; font-weight:600; color:var(--fg); }
+  footer { margin-top:40px; color:var(--muted); font-size:.9rem; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="./icons/icon.svg" alt=""><h1>J.A.R.V.I.S.</h1></div>
+  <p class="lead">A personal AI assistant. The owner's Jarvis runs privately on their own computer; anyone else can try the guest version with their own AI key.</p>
+
+  <div class="cards">
+    <a class="card" href="./guest.html">
+      <h2>Guest mode</h2>
+      <p>Chat with Jarvis using your own Anthropic, OpenAI, Gemini or OpenRouter key. Your key stays in your browser and goes only to the provider you pick.</p>
+      <span class="go">Start a guest chat →</span>
+    </a>
+    <a class="card" href="https://jarvis.dojarvis.us" rel="noreferrer">
+      <h2>Owner sign-in</h2>
+      <p>The private Jarvis. Locked behind an email code, a password and an authenticator code; for its owner only.</p>
+      <span class="go">Sign in →</span>
+    </a>
+  </div>
+
+  <footer><a href="google.html">About Jarvis</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/dominicano8787/jarvis-omni" rel="noreferrer">GitHub</a></footer>
+</main>
+</body>
 </html>
