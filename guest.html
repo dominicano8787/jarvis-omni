@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The key a guest types may only ever travel to the provider they chose: no other host can be reached,
+       and no script but guest.js can run. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com https://openrouter.ai; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#050810">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./guest.css">
+  <title>Jarvis Guest</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="./icons/icon.svg" alt="" width="28" height="28"><span>J.A.R.V.I.S. <em>guest</em></span></div>
+    <button type="button" id="btn-settings" class="ghost" aria-expanded="false" aria-controls="settings">Key &amp; model</button>
+  </header>
+
+  <section id="settings" class="panel" hidden>
+    <h2>Use your own AI key</h2>
+    <p class="fine">Your key stays in this browser. It is sent only to the provider you pick, straight from this page; this site and Jarvis's owner never see it. Usage is billed to your account with that provider.</p>
+    <form id="settings-form" autocomplete="off">
+      <label>Provider
+        <select id="provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openrouter">OpenRouter (many models)</option>
+        </select>
+      </label>
+      <label>API key
+        <input id="key" type="password" spellcheck="false" autocapitalize="off" placeholder="Paste your key">
+      </label>
+      <p class="fine" id="key-help"></p>
+      <label>Model
+        <input id="model" type="text" spellcheck="false" autocapitalize="off">
+      </label>
+      <label>Call me
+        <input id="callme" type="text" maxlength="40" placeholder="e.g. your name">
+      </label>
+      <label class="check"><input id="remember" type="checkbox"> Remember my key on this device</label>
+      <p class="fine">Unticked, the key is forgotten when you close this tab.</p>
+      <div class="row">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="btn-forget" class="ghost danger">Forget my key</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="chat" aria-live="polite">
+    <div class="welcome" id="welcome">
+      <h1>Good to meet you.</h1>
+      <p>This is the guest version of Jarvis. Add your own API key under <strong>Key &amp; model</strong>, then ask anything.</p>
+    </div>
+  </main>
+
+  <form id="composer" class="composer" autocomplete="off">
+    <textarea id="input" rows="1" placeholder="Ask Jarvis…" aria-label="Message"></textarea>
+    <button type="submit" id="btn-send" class="primary">Send</button>
+    <button type="button" id="btn-stop" class="ghost" hidden>Stop</button>
+  </form>
+  <p class="foot"><button type="button" id="btn-clear" class="link">New conversation</button> · <a href="./privacy.html">Privacy</a> · <a href="./">Jarvis home</a></p>
+
+  <script src="./guest.js"></script>
+</body>
+</html>
